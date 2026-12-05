@@ -343,7 +343,8 @@ const DOM=['','基本安全原則','網路安全概念','端點安全概念','�
 const UNIT_DOM=LESS.map(g=>{const m=g.title.match(/^Ch(\d)/);return m?+m[1]:0});
 const noteGroupOf=d=>NOTES.findIndex(g=>g.title.replace(/\s|　/g,'').startsWith('領域'+d));
 const shortT=t=>t.split('（')[0].replace(/　/g,' ');
-const HAS_PDF=location.protocol==='file:'&&!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+let HAS_PDF=location.protocol==='file:'; // opened from a folder: assume the PDF sits next to the page
+if(/^https?:$/.test(location.protocol))fetch(encodeURI(DATA.pdf),{method:'HEAD'}).then(r=>{if(r.ok){HAS_PDF=true;render()}}).catch(()=>{});
 const pdfLink=p=>HAS_PDF?`<a class="tag" href="${encodeURI(DATA.pdf)}#page=${p}" target="_blank" rel="noopener" title="開啟講義 PDF 第 ${p} 頁">講義 p.${p} ↗</a>`:`<span class="tag">講義 p.${p}</span>`;
 const TERMS=[
  ['CVE','公開已知漏洞的唯一編號（身分證字號），由 MITRE 維護'],['CVSS','漏洞嚴重度分數 0.0–10.0；9.0 以上為 Critical'],['CWE','弱點的「類型」分類，如 CWE-79 XSS'],
